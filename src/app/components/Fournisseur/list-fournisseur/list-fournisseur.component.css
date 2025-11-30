@@ -1,0 +1,13 @@
+@keyframes auto-scroll-horizontal {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.auto-scroll {
+  display: inline-flex;
+  animation: auto-scroll-horizontal 30s linear infinite;
+}

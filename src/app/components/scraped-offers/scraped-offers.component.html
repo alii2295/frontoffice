@@ -1,0 +1,13 @@
+<table>
+    <tr>
+      <th>Titre</th>
+      <th>Prix</th>
+      <th>Description</th>
+    </tr>
+    <tr *ngFor="let offer of offers">
+      <td>{{ offer.titre }}</td>
+      <td>{{ offer.prixMensuel }} €</td>
+      <td>{{ offer.description }}</td>
+    </tr>
+  </table>
+  

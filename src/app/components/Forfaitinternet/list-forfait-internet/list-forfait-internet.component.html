@@ -1,0 +1,60 @@
+<div class="p-6 max-w-7xl mx-auto space-y-10 animate-fade-in">
+  <h2 class="text-4xl font-bold text-center text-gradient bg-gradient-to-r from-blue-600 to-purple-600 text-transparent bg-clip-text drop-shadow-md">
+    📶 Des forfaits Internet taillés pour vos besoins 🚀
+  </h2>
+
+  <p class="text-center text-gray-600">
+    💡 Découvrez nos <span class="font-semibold">meilleures offres Internet</span> pour l’année 2025–2026.
+  </p>
+
+  <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+    <div
+      *ngFor="let forfait of forfaits"
+      class="p-6 bg-white rounded-2xl border shadow-sm hover:shadow-xl transform transition hover:scale-105 animate-card-fade"
+    >
+      <!-- Logo + Title -->
+      <div class="flex items-center gap-3 mb-4">
+        <img
+          *ngIf="operatorsMap[forfait.operatorId]"
+          [src]="operatorsMap[forfait.operatorId].logoOperator"
+          alt="{{ operatorsMap[forfait.operatorId].operateurName }}"
+          class="w-8 h-8 object-contain"
+        />
+        <h3 class="text-lg font-bold text-gray-800">
+          {{ forfait.name }}
+        </h3>
+      </div>
+
+      <!-- Prix de base -->
+      <p class="text-xl text-gray-800">
+        💰 Prix de base :
+        <span class="font-bold">{{ forfait.basePrice }} €</span>
+      </p>
+
+      <!-- Technologies -->
+      <div class="mt-4">
+        <p class="text-sm font-semibold text-gray-500 uppercase">Technologies :</p>
+        <div class="mt-2 flex flex-wrap gap-2">
+          <span
+            *ngFor="let tech of forfait.technologies"
+            class="bg-gradient-to-r from-blue-100 to-blue-200 text-blue-800 px-3 py-1 rounded-full text-xs font-semibold shadow-sm transition duration-300 group-hover:scale-105"
+          >
+            🚀 {{ tech }}
+          </span>
+        </div>
+      </div>
+
+      <!-- Bouton -->
+      <div class="mt-6 text-right">
+        <a
+          [href]="forfait.linkOffer"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-block w-full text-center py-2 px-4 bg-blue-900 text-white rounded-lg font-medium hover:bg-blue-800 transition"
+        >
+          Voir l'offre
+        </a>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,98 @@
+<div class="p-6 max-w-7xl mx-auto space-y-10 animate-fade-in">
+  <!-- Titre -->
+  <h2 class="text-4xl font-extrabold text-center bg-gradient-to-r from-green-500 to-blue-500 text-transparent bg-clip-text drop-shadow-lg">
+    🌟 Nos forfaits d'électricité sur mesure
+  </h2>
+
+  <!-- Cartes de forfaits -->
+  <div class="grid gap-8 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
+    <div
+      *ngFor="let forfait of paginatedForfaits()"
+      class="p-6 bg-white rounded-3xl shadow-lg hover:shadow-2xl transition-transform duration-300 transform hover:-translate-y-2 border border-gray-100 group"
+    >
+
+        <div class="flex items-center gap-3 mb-4">
+              <img
+        *ngIf="fournisseurMap[forfait.fournisseurId]"
+        [src]="fournisseurMap[forfait.fournisseurId].logoFournisseur"
+        alt="{{ fournisseurMap[forfait.fournisseurId].fournisseurName }}"
+        class="w-8 h-8 object-contain"
+      />
+      <h3 class="text-xl font-semibold text-gray-800">
+        {{ forfait.nomForfait }}
+      </h3>
+    
+    </div>
+      <div class="space-y-3">
+
+        <!-- Type de tarif -->
+        <span class="inline-block text-xs font-semibold px-3 py-1 rounded-full mt-1"
+          [ngClass]="{
+            'bg-green-100 text-green-800': forfait.typeTarif === 'TARIF_FIXE',
+            'bg-blue-100 text-blue-800': forfait.typeTarif === 'TARIF_INDEXE',
+            'bg-yellow-100 text-yellow-800': forfait.typeTarif === 'TARIF_REGLEMENTE',
+            'bg-purple-100 text-purple-800': forfait.typeTarif === 'TARIF_DYNAMIQUE'
+          }">
+          {{ forfait.typeTarif.replace('TARIF_', '') }}
+        </span>
+
+        <!-- Prix kWh -->
+        <div class="text-gray-700 text-sm space-y-1">
+          <div>
+            💡 <strong>Prix (kWh) :</strong>
+            <span *ngIf="forfait.isPromotionActive" class="line-through text-gray-400 mr-1">{{ forfait.prixKWh }}€</span>
+            <span *ngIf="forfait.isPromotionActive" class="text-red-600 font-semibold">{{ forfait.prixKWhPromotionnel }}€</span>
+            <span *ngIf="!forfait.isPromotionActive" class="font-semibold">{{ forfait.prixKWh }}€</span>
+          </div>
+
+          <!-- Abonnement -->
+          <div>📦 <strong>Abonnement :</strong> {{ forfait.prixAbonnementMensuel }}€/mois</div>
+
+          <!-- Option tarifaire -->
+          <div>
+            ⚙️ <strong>Option :</strong>
+            <span class="inline-block bg-gray-100 text-gray-800 px-2 py-0.5 rounded-full text-xs">
+              {{ forfait.optionTarifaire.replace('OPTION_', '') }}
+            </span>
+          </div>
+
+          <!-- Puissance compteur -->
+          <div>🔌 <strong>Puissance :</strong> {{ forfait.puissanceCompteur }} kVA</div>
+
+          <div *ngIf="forfait.isPromotionActive">
+            🎁 <strong>Promo :</strong>
+            <span class="text-green-600 font-semibold">
+              Oui ({{ forfait.promotionDurationMonths }} mois)
+            </span>
+          </div>
+
+          <!-- Origine électricité -->
+          <div>
+            🌍 <strong>Origine :</strong>
+            <span class="inline-block px-2 py-0.5 rounded-full text-xs font-medium"
+              [ngClass]="{
+                'bg-green-100 text-green-800': forfait.origineElectricite === 'RENOUVELABLE',
+                'bg-red-100 text-red-800': forfait.origineElectricite === 'NON_RENOUVELABLE',
+                'bg-blue-100 text-blue-800': forfait.origineElectricite === 'MIXTE'
+              }">
+              {{ forfait.origineElectricite.replace('_', ' ') }}
+            </span>
+          </div>
+        </div>
+
+        <!-- Lien -->
+        <div class="mt-4 text-right">
+          <a
+            *ngIf="forfait.linkOffer || '#'"
+            [href]="forfait.linkOffer"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-block px-4 py-2 text-sm font-medium text-white bg-indigo-600 rounded-full hover:bg-indigo-700 transition-all duration-200"
+          >
+            En savoir +
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,50 @@
+<div class="p-6 max-w-7xl mx-auto space-y-10 animate-fade-in">
+  <h2 class="text-4xl font-bold text-center text-gradient bg-gradient-to-r from-blue-600 to-purple-600 text-transparent bg-clip-text drop-shadow-md">
+    📱 Comparateur des meilleurs forfaits mobiles
+  </h2>
+
+  <p class="text-center text-gray-600">
+    🏆 Notre sélection des <span class="font-semibold"> meilleurs forfaits mobile</span> en juin 2025–2026.
+  </p>
+
+  <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+    <div
+      *ngFor="let forfait of forfaits"
+      class="p-6 bg-white rounded-2xl border shadow-sm hover:shadow-xl transform transition hover:scale-105"
+    >
+      <!-- Logo + Title -->
+            <div class="flex items-center gap-3 mb-4">
+        <img
+          *ngIf="operatorsMap[forfait.operatorId]"
+          [src]="operatorsMap[forfait.operatorId].logoOperator"
+          alt="{{ operatorsMap[forfait.operatorId].operateurName }}"
+          class="w-8 h-8 object-contain"
+        />
+        <h3 class="text-lg font-bold text-gray-800">
+          {{ forfait.name }}
+        </h3>
+      </div>
+
+
+      <!-- Internet -->
+      <p class="text-2xl font-bold text-gray-900">{{ forfait.internet }} Go</p>
+
+      <!-- Price -->
+      <p class="mt-2 text-2xl font-bold text-gray-800">
+        {{ forfait.offerPrice }} €
+        <span class="text-base font-medium text-gray-500">/mois</span>
+      </p>
+
+      <!-- Button -->
+      <div class="mt-6">
+        <a
+          [href]="forfait.linkOffer || '#'"
+          target="_blank"
+          class="block w-full text-center py-2 px-4 bg-blue-900 text-white rounded-lg font-medium hover:bg-blue-800 transition"
+        >
+          Voir l'offre
+        </a>
+      </div>
+    </div>
+  </div>
+</div>

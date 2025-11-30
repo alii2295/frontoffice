@@ -1,0 +1,213 @@
+
+  
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="hero-container">
+      <!-- Content -->
+      <div class="hero-content" data-aos="fade-up">
+        <div class="hero-badge">
+          <span class="badge-text">🚀 Nouveau</span>
+          <span class="badge-highlight">Comparateur intelligent</span>
+        </div>
+        
+        <h1 class="hero-title">
+          Comparez les <span class="gradient-text">meilleures offres</span> en France
+        </h1>
+        
+        <h2 class="hero-subtitle">
+          Mobile, Internet, Gaz & Électricité
+        </h2>
+        
+        <p class="hero-description">
+          Trouvez l'offre la plus économique et adaptée à vos besoins. 
+          Notre comparateur intelligent analyse plus de 100 offres pour vous faire économiser.
+        </p>
+        
+        <div class="hero-buttons">
+          <button class="btn-primary" (click)="selectService('mobile')">
+            <i class="fas fa-search"></i>
+            Commencer la comparaison
+          </button>
+          <button class="btn-secondary">
+            <i class="fas fa-play"></i>
+            Voir comment ça marche
+          </button>
+        </div>
+        
+        <div class="hero-stats">
+          <div class="stat-item">
+            <span class="stat-number">100+</span>
+            <span class="stat-label">Offres comparées</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number">50K+</span>
+            <span class="stat-label">Utilisateurs satisfaits</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number">300€</span>
+            <span class="stat-label">Économie moyenne/an</span>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Visual -->
+      <div class="hero-visual" data-aos="fade-left">
+        <div class="floating-cards">
+          <div class="provider-card card-1">
+            <div class="card-icon orange">
+              <i class="fas fa-mobile-alt"></i>
+            </div>
+            <div class="card-content">
+              <h4>SFR Mobile</h4>
+              <p>À partir de 15€/mois</p>
+            </div>
+            <div class="card-badge">-30%</div>
+          </div>
+          
+          <div class="provider-card card-2">
+            <div class="card-icon blue">
+              <i class="fas fa-wifi"></i>
+            </div>
+            <div class="card-content">
+              <h4>Free Box</h4>
+              <p>À partir de 29€/mois</p>
+            </div>
+            <div class="card-badge">Populaire</div>
+          </div>
+          
+          <div class="provider-card card-3">
+            <div class="card-icon green">
+              <i class="fas fa-bolt"></i>
+            </div>
+            <div class="card-content">
+              <h4>EDF Électricité</h4>
+              <p>Tarif réglementé</p>
+            </div>
+            <div class="card-badge">Vert</div>
+          </div>
+          
+          <div class="provider-card card-4">
+            <div class="card-icon purple">
+              <i class="fas fa-fire"></i>
+            </div>
+            <div class="card-content">
+              <h4>Engie Gaz</h4>
+              <p>-20% sur le tarif réglementé</p>
+            </div>
+            <div class="card-badge">Nouveau</div>
+          </div>
+          
+          <div class="center-element">
+            <div class="comparison-circle">
+              <i class="fas fa-chart-line"></i>
+              <span>Comparer</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Background Elements -->
+    <div class="hero-bg-elements">
+      <div class="bg-shape shape-1"></div>
+      <div class="bg-shape shape-2"></div>
+      <div class="bg-shape shape-3"></div>
+    </div>
+  </section>
+
+  <!-- Quick Actions Section -->
+  <section class="quick-actions-section">
+    <div class="container">
+      <div class="quick-actions-grid">
+        <div class="action-card" (click)="selectService('mobile')" data-aos="fade-up" data-aos-delay="100">
+          <div class="action-icon mobile">
+            <i class="fas fa-mobile-alt"></i>
+          </div>
+          <h3>Mobile</h3>
+          <p>Forfaits avec ou sans engagement</p>
+          <div class="action-arrow">
+            <i class="fas fa-arrow-right"></i>
+          </div>
+        </div>
+        
+        <div class="action-card" (click)="selectService('internet')" data-aos="fade-up" data-aos-delay="200">
+          <div class="action-icon internet">
+            <i class="fas fa-wifi"></i>
+          </div>
+          <h3>Internet</h3>
+          <p>Box internet et fibre optique</p>
+          <div class="action-arrow">
+            <i class="fas fa-arrow-right"></i>
+          </div>
+        </div>
+        
+        <div class="action-card" (click)="selectService('gas')" data-aos="fade-up" data-aos-delay="300">
+          <div class="action-icon gas">
+            <i class="fas fa-fire"></i>
+          </div>
+          <h3>Gaz</h3>
+          <p>Fournisseurs de gaz naturel</p>
+          <div class="action-arrow">
+            <i class="fas fa-arrow-right"></i>
+          </div>
+        </div>
+        
+        <div class="action-card" (click)="selectService('electricity')" data-aos="fade-up" data-aos-delay="400">
+          <div class="action-icon electricity">
+            <i class="fas fa-bolt"></i>
+          </div>
+          <h3>Électricité</h3>
+          <p>Offres vertes et classiques</p>
+          <div class="action-arrow">
+            <i class="fas fa-arrow-right"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section opérateurs -->
+  <section class="operators-section">
+    <div class="container">
+      <div class="section-header" data-aos="fade-up">
+        <h2 class="section-title">
+          Tous nos <span class="gradient-text">opérateurs</span>
+        </h2>
+        <p class="section-description">
+          Explorez leurs offres et choisissez ce qui vous convient le mieux.
+        </p>
+      </div>
+      
+      <div class="operators-container" data-aos="fade-up" data-aos-delay="200">
+        <app-listOperateur></app-listOperateur>
+      </div>
+    </div>
+  </section>
+
+  <!-- À propos -->
+  <section class="about-section">
+    <div class="container" data-aos="fade-up">
+      <app-about-me></app-about-me>
+    </div>
+  </section>
+
+  <!-- Footer -->
+<footer class="modern-footer" style="color: black;">
+    <div class="container"style="color: black;">
+      <div class="footer-content">
+        <div class="footer-brand"style="color: black;">
+          <h3>Comparatif Offres</h3>
+          <p>Votre partenaire pour économiser sur vos factures</p>
+        </div>
+        <div class="footer-links">
+          <a href="#about">À propos</a>
+          <a href="#contact">Contact</a>
+          <a href="#legal">Mentions légales</a>
+          <a href="#privacy">Confidentialité</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 Comparatif Offres - Tous droits réservés.</p>
+      </div>
+    </div>
+  </footer>

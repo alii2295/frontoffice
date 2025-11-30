@@ -1,0 +1,66 @@
+.comparator-section {
+    .comparator-card {
+        @apply rounded-xl overflow-hidden shadow-lg transition-all duration-300 hover:shadow-xl hover:-translate-y-2;
+        border: 1px solid rgba(0, 0, 0, 0.05);
+        
+        .card-header {
+            @apply p-6 flex items-center space-x-4;
+            
+            .icon-wrapper {
+                @apply p-3 rounded-lg backdrop-blur-sm;
+                
+                img {
+                    @apply filter brightness-0 invert;
+                }
+            }
+        }
+        
+        .card-body {
+            @apply p-6;
+            
+            ul {
+                li {
+                    @apply text-gray-700;
+                }
+            }
+        }
+        
+        .card-footer {
+            @apply px-6 pb-6;
+            
+            .cta-button {
+                @apply text-white font-medium py-3 px-6 rounded-lg flex items-center justify-center transition-all;
+                box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+                
+                &:hover {
+                    box-shadow: 0 6px 8px rgba(0, 0, 0, 0.15);
+                    transform: translateY(-2px);
+                }
+            }
+        }
+    }
+    
+    // Animation pour les éléments
+    [data-aos] {
+        transition-property: transform, opacity;
+    }
+}
+
+// Responsive
+@media (max-width: 768px) {
+    .comparator-section {
+        .comparator-card {
+            .card-header {
+                @apply p-4;
+            }
+            
+            .card-body {
+                @apply p-4;
+            }
+            
+            .card-footer {
+                @apply px-4 pb-4;
+            }
+        }
+    }
+}

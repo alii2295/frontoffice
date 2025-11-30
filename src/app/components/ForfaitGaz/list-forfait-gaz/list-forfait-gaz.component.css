@@ -1,0 +1,24 @@
+@keyframes card-fade {
+    0% {
+      opacity: 0;
+      transform: translateY(40px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  .animate-fade-in {
+    animation: card-fade 0.7s ease-out both;
+  }
+  
+  .animate-card-fade {
+    animation: card-fade 0.8s ease-out forwards;
+  }
+  .text-gradient {
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+  }
+  
